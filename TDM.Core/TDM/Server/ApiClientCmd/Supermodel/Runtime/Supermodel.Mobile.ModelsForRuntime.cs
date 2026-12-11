@@ -9,8 +9,6 @@ using Supermodel.Client.Backend.Models;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using System.ComponentModel;
-using System.Runtime.Serialization;
 using Supermodel.DataAnnotations.Attributes;
 // ReSharper restore RedundantUsingDirective
 

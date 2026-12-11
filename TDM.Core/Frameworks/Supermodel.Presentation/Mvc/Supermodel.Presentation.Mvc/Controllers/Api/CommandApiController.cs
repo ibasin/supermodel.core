@@ -3,7 +3,6 @@ using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using Supermodel.DataAnnotations.Validations;
 using Supermodel.Presentation.Mvc.Models.Api;
 using Supermodel.ReflectionMapper;
 

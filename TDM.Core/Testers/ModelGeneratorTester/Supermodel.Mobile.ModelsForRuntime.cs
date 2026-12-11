@@ -7,10 +7,7 @@ using Supermodel.Client.Backend.DataContext.WebApi;
 using Supermodel.Client.Backend.Models;
 // ReSharper disable RedundantUsingDirective
 using System;
-using System.Collections.Generic;
 using System.Threading.Tasks;
-using System.ComponentModel;
-using System.Runtime.Serialization;
 using Supermodel.DataAnnotations.Attributes;
 // ReSharper restore RedundantUsingDirective
 
