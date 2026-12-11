@@ -119,7 +119,7 @@ public abstract class EnhancedCRUDController<TEntity, TDetailMvcModel, TListMvcM
             await TryUpdateModelAsync(searchBy, "", queryStringValueProvider);
 
             //Validation: we only run ValidateAsync() here because attribute-based validation is already picked up by the framework
-            if (searchBy is IAsyncValidatableObject validatableObj)
+            if (searchBy is DataAnnotations.Validations.IAsyncValidatableObject validatableObj)
             {
                 var vrl = await validatableObj.ValidateAsync(new ValidationContext(validatableObj));
                 if (vrl.Count != 0) throw new ValidationResultException(vrl);

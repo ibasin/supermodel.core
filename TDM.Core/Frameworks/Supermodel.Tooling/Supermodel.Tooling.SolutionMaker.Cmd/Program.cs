@@ -11,34 +11,42 @@ class Program
     {
         try
         {
-            SolutionMaker.Version = "10.0.3";
+            SolutionMaker.Version = "11.0.0";
 
             //*******Un-comment and run this once to refresh the solution zip
-            //Console.WriteLine($"v{SolutionMaker.Version}");
-            //Console.WriteLine();
+            Console.WriteLine($"v{SolutionMaker.Version}");
+            Console.WriteLine();
 
-            //Console.Write("Deleting XXYXX\\Frameworks directory... ");
-            //Directory.Delete(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\Frameworks", true);
-            //Console.WriteLine("Done!");
+            Console.Write("Deleting XXYXX\\Frameworks directory... ");
+            Directory.Delete(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\Frameworks", true);
+            Console.WriteLine("Done!");
 
-            //Console.Write("Copying Frameworks directory from TDM.Core to XXYXX... ");
-            //CopyDirectory(@"..\..\..\..\..\..\Frameworks", @"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\Frameworks");
-            //Console.WriteLine("Done!");
+            Console.Write("Copying Frameworks directory from TDM.Core to XXYXX... ");
+            CopyDirectory(@"..\..\..\..\..\..\Frameworks", @"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\Frameworks");
+            Console.WriteLine("Done!");
 
-            ////Adjust versions in XXYXX and in TDM
-            //File.WriteAllText(SolutionMaker.CombineAndAdjustPaths(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\", @"Frameworks\Version.txt"), $"Version {SolutionMaker.Version}");
-            //File.WriteAllText(SolutionMaker.CombineAndAdjustPaths(@"..\..\..\..\..\..\", @"Frameworks\Version.txt"), $"Version {SolutionMaker.Version}");
-            //Console.WriteLine("Version.txt files updated successfully!");
+            //Adjust versions in XXYXX and in TDM
+            File.WriteAllText(SolutionMaker.CombineAndAdjustPaths(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\", @"Frameworks\Version.txt"), $"Version {SolutionMaker.Version}");
+            File.WriteAllText(SolutionMaker.CombineAndAdjustPaths(@"..\..\..\..\..\..\", @"Frameworks\Version.txt"), $"Version {SolutionMaker.Version}");
+            Console.WriteLine("Version.txt files updated successfully!");
 
-            ////Remove .vs directory from XXYXX
-            //Directory.Delete(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\.vs", true);
-            //Console.WriteLine("Done!");
+            //Remove .vs directory from XXYXX
+            if (Directory.Exists(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\.vs"))
+            {
+                Console.Write("Deleting XXYXX\\.vs directory... ");
+                Directory.Delete(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX\.vs", true);
+            }
+            else
+            {
+                Console.Write("XXYXX\\.vs directory does not exist, skipping deletion... ");
+            }
+            Console.WriteLine("Done!");
 
-            ////Create zip snapshot of XXYXX solution
-            //SolutionMaker.CreateSnapshot(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX", @"..\..\..\");
-            //Console.WriteLine($"{SolutionMaker.ZipFileName} created successfully!");
+            //Create zip snapshot of XXYXX solution
+            SolutionMaker.CreateSnapshot(@"..\..\..\..\..\..\..\XXYXX.Core\XXYXX", @"..\..\..\");
+            Console.WriteLine($"{SolutionMaker.ZipFileName} created successfully!");
 
-            //return;
+            return;
             //********Un-comment and run this once to refresh the solution zip
             Console.BackgroundColor = ConsoleColor.Black;
             Console.ForegroundColor = ConsoleColor.Green;
