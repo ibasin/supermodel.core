@@ -4,7 +4,7 @@ using Supermodel.DataAnnotations.Validations;
 
 namespace WebMonkTester.StudentPage;
 
-public class HobbyMvcModel : IAsyncValidatableObject
+public class HobbyMvcModel : global::Supermodel.DataAnnotations.Validations.IAsyncValidatableObject
 {
     #region Validation
     public Task<ValidationResultList> ValidateAsync(ValidationContext validationContext)
